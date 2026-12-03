@@ -1,5 +1,3 @@
-
-
 /* RESET CSS */
 
 * {
@@ -19,7 +17,6 @@ body {
     font-family: var(--fonte-textos);
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
-    line-height: 1.6;
 }
 
 /* ELEMENTOS GLOBAIS */
@@ -67,4 +64,23 @@ h1, h2, h3, h4 {
     /* Textos */
     --cor-texto: #F1F5F9;
     --cor-texto-secundario: #94A3B8;
+}
+
+
+header {
+    background-color: var(--cor-superficie);
+    width: 1120px;
+    height: 100%;
+}
+
+main {
+    background-color: var(--cor-superficie);
+    width: 1120px;
+    height: 100%;
+}
+
+footer {
+    background-color: var(--cor-superficie);
+    width: 1120px;
+    height: 100%;
 }
