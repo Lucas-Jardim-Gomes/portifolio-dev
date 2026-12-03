@@ -1,0 +1,70 @@
+
+
+/* RESET CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CONFIGURAÇÕES GLOBAIS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--fonte-textos);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* ELEMENTOS GLOBAIS */
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* IMPORTAÇÃO DE FONTES */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+    --fonte-titulos: 'Poppins', sans-serif;
+    --fonte-textos: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--fonte-textos);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulos);
+}
+
+
+
+/* VARIÁVEIS DE CORES */
+
+:root {
+    /* Fundos */
+    --cor-fundo: #071A2E;
+    --cor-superficie: #0D2942;
+
+    /* Cores de destaque */
+    --cor-primaria: #126E9B;
+    --cor-destaque: #36B8E8;
+
+    /* Textos */
+    --cor-texto: #F1F5F9;
+    --cor-texto-secundario: #94A3B8;
+}
