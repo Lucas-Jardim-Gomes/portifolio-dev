@@ -67,20 +67,60 @@ h1, h2, h3, h4 {
 }
 
 
+/* CABEÇALHO DA PÁGINA */
+
 header {
     background-color: var(--cor-superficie);
     width: 1120px;
     height: 100%;
 }
 
+h1 {
+    font-size: 9em;
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 30px;
+    padding-top: 2em;
+}
+
+#descricao {
+    font-size: 2em ;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+    padding-bottom: 2em;
+    margin-top: -1em;
+}
+
+
+
+
+
+/* CORPO DA PÁGINA */
 main {
     background-color: var(--cor-superficie);
+    background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
     width: 1120px;
     height: 100%;
 }
 
+section {
+    width: 850px;
+    height: 100%;
+    margin: auto;
+    padding: 30px;
+    margin-bottom: 2em;
+}
+
+
+
+
+
+/* RODAPÉ DA PÁGINA */
 footer {
     background-color: var(--cor-superficie);
-    width: 1120px;
+    width: 1000px;
     height: 100%;
 }
