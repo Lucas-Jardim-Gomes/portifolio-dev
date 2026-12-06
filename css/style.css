@@ -96,6 +96,7 @@ h1 {
 
 
 /* CORPO DA PÁGINA */
+
 main {
     background-color: var(--cor-superficie);
     background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
@@ -107,10 +108,19 @@ main {
 }
 
 section {
-    width: 850px;
+    font-size: 1.2em;
+    width: 900px;
     height: 100%;
     margin: auto;
     padding: 30px;
+    margin-bottom: 2em;
+}
+
+
+section p {
+  
+    color: var(--cor-texto-secundario);
+    text-align: justify;
     margin-bottom: 2em;
 }
 
@@ -121,6 +131,6 @@ section {
 /* RODAPÉ DA PÁGINA */
 footer {
     background-color: var(--cor-superficie);
-    width: 1000px;
+    width: 900px;
     height: 100%;
 }
