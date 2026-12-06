@@ -158,6 +158,17 @@ h1 {
 }
 
 
+/* RESPONSIVIDADE - CELULAR */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 4em;
+        padding: 35px 20px 0;
+    }
+
+    #descricao {
+        font-size: 1.2em;
+    }
+}
 
 
 
