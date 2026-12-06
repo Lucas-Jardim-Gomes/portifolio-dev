@@ -302,6 +302,6 @@ section p {
 /* RODAPÉ DA PÁGINA */
 footer {
     background-color: var(--cor-superficie);
-    width: min(900px, 100%);
+    width: min(1120px, 100%);
     height: auto;
 }
