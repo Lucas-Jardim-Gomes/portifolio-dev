@@ -1,3 +1,20 @@
+/* IMPORTAÇÃO DE FONTES */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+    --fonte-titulos: 'Poppins', sans-serif;
+    --fonte-textos: 'Inter', sans-serif;
+}
+
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulos);
+}
+
+
+
+
 /* RESET CSS */
 
 * {
@@ -14,9 +31,27 @@ html {
 
 body {
     min-height: 100vh;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+
     font-family: var(--fonte-textos);
-    background-color: var(--cor-fundo);
     color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+
+    
+}
+
+
+
+/* imagem de fundo */
+.imagem-fundo {
+    background-color: white;
+    background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% auto;
+    width: 100%;
 }
 
 /* ELEMENTOS GLOBAIS */
@@ -31,22 +66,6 @@ svg {
 }
 
 
-/* IMPORTAÇÃO DE FONTES */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
-
-:root {
-    --fonte-titulos: 'Poppins', sans-serif;
-    --fonte-textos: 'Inter', sans-serif;
-}
-
-body {
-    font-family: var(--fonte-textos);
-}
-
-h1, h2, h3, h4 {
-    font-family: var(--fonte-titulos);
-}
 
 
 
@@ -70,9 +89,8 @@ h1, h2, h3, h4 {
 /* CABEÇALHO DA PÁGINA */
 
 header {
-    background-color: var(--cor-superficie);
-    width: 1120px;
-    height: 100%;
+    width: 100%;
+    height: auto;
 }
 
 h1 {
@@ -98,19 +116,15 @@ h1 {
 /* CORPO DA PÁGINA */
 
 main {
-    background-color: var(--cor-superficie);
-    background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% auto;
-    width: 1120px;
-    height: 100%;
+
+    width: 100%;
+    height: auto;
 }
 
 section {
     font-size: 1.2em;
-    width: 900px;
-    height: 100%;
+    width: min(900px, 100%);
+    height: auto;
     margin: auto;
     padding: 30px;
     margin-bottom: 2em;
@@ -125,12 +139,162 @@ section p {
 }
 
 
+.formacao {
+    min-height: 100vh;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+}
+
+/* LINHA DO TEMPO DA PÁGINA */
+
+.timeline {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+
+/* Linha vertical central */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background-color: var(--cor-superficie);
+}
+
+/* Lista */
+.timeline ul {
+    list-style: none;
+}
+
+/* Cartões */
+.timeline ul li {
+    width: 50%;
+    padding: 20px;
+    background-color: var(--cor-superficie);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Último cartão */
+.timeline ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* Cartões ímpares - esquerda */
+.timeline ul li:nth-child(odd) {
+    margin-right: auto;
+    transform: translateX(-20px);
+    border-radius: 20px 0px 20px 20px;
+}
+
+/* Cartões pares - direita */
+.timeline ul li:nth-child(even) {
+    margin-left: 50%;
+    transform: translateX(20px);
+    border-radius: 0px 20px 20px 20px;
+}
+
+/* Títulos dos cartões */
+.timeline-content h3 {
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* Textos dos cartões */
+.timeline-content p {
+    font-size: 1em;
+    line-height: 1.5;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 0;
+}
+
+.timeline-content .date {
+    font-size: 0.9em;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    position: absolute;
+    top: -25px;
+}
+
+/* CÍRCULOS DE CONEXÃO */
+.timeline ul li::after {
+    content: '';
+    position: absolute;
+    top: 0px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--cor-superficie);
+    border: 2px solid var(--cor-fundo);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Círculos dos cartões à esquerda */
+.timeline ul li:nth-child(odd)::after {
+    transform: translateX(50%, -50%);
+    right: -30px;
+}
+
+/* Círculos dos cartões à direita */
+.timeline ul li:nth-child(even)::after {
+    left: -30px;
+}
+
+.timeline ul li:hover:after {
+    background-color: var(--cor-destaque);
+    transition: background-color 0.3s ease;
+}
+
+
+
+/* =================================
+   RESPONSIVIDADE - CELULAR
+================================= */
+
+@media (max-width: 600px) {
+
+    /* Linha deslocada para a esquerda */
+    .timeline::before {
+        left: 20px;
+    }
+
+    /* Cartões ocupam a largura disponível */
+    .timeline ul li {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 20px 20px 35px;
+    }
+
+    /* Remove alternância no celular */
+    .timeline ul li:nth-child(even) {
+        margin-left: 0;
+    }
+
+    /* Círculos ficam junto à linha */
+    .timeline ul li::before {
+        left: 2px;
+        right: auto;
+    }
+}
 
 
 
 /* RODAPÉ DA PÁGINA */
 footer {
     background-color: var(--cor-superficie);
-    width: 900px;
-    height: 100%;
+    width: min(900px, 100%);
+    height: auto;
 }
