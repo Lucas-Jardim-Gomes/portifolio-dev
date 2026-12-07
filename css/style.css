@@ -86,6 +86,8 @@ body {
     height: 100%  - 200px; /* Ajuste a altura para não cobrir o conteúdo */
     object-fit: cover;
     z-index: -3;
+    aria-hidden: true; /* Evita que o vídeo seja lido por leitores de tela */
+    playsinline: true; /* Permite que o vídeo seja reproduzido em dispositivos móveis */
 }
 
 /* Garante que o vídeo de fundo fique atrás da imagem de fundo */
@@ -313,7 +315,8 @@ section p {
 
 /* Círculos dos cartões à esquerda */
 .timeline ul li:nth-child(odd)::after {
-    transform: translateX(50%, -50%);
+    transform: translateX(-50%);
+    transform: translateY(-50%);
     right: -30px;
 }
 
