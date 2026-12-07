@@ -53,6 +53,7 @@ body {
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    
 }
 
 .imagem-fundo::before {
@@ -61,7 +62,7 @@ body {
     inset: 0;
     background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
     background-repeat: no-repeat;
-    background-position: top center;
+    background-position: center 150%;
     background-size: 100% auto;
     z-index: -2;
 }
@@ -82,7 +83,7 @@ body {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100%  - 200px; /* Ajuste a altura para não cobrir o conteúdo */
     object-fit: cover;
     z-index: -3;
 }
@@ -137,6 +138,8 @@ svg {
 /* CABEÇALHO DA PÁGINA */
 
 header {
+    position: relative;
+    top: -40px;
     width: 100%;
     height: auto;
 }
@@ -219,7 +222,7 @@ section p {
 
 .timeline {
     width: 100%;
-    max-width: 900px;
+    max-width: 700px;
     margin: auto;
     position: relative;
 }
@@ -272,7 +275,7 @@ section p {
 
 /* Títulos dos cartões */
 .timeline-content h3 {
-    font-size: 1.2em;
+    font-size: 1em;
     font-weight: 600;
     line-height: 1.5;
     margin-bottom: 10px;
@@ -280,7 +283,7 @@ section p {
 
 /* Textos dos cartões */
 .timeline-content p {
-    font-size: 1em;
+    font-size: 17px;
     line-height: 1.5;
     color: var(--cor-texto-secundario);
     margin-bottom: 0;
