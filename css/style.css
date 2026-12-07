@@ -60,7 +60,7 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('../img/file_00000000d288820ea7c04ea03b39015f.png');
+    background-image: url('/img/fundo-do-mar.png');
     background-repeat: no-repeat;
     background-position: center 150%;
     background-size: 100% auto;
