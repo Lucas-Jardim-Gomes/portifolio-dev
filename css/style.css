@@ -123,8 +123,8 @@ svg {
 
 :root {
     /* Fundos */
-    --cor-fundo: #071A2E;
-    --cor-superficie: #0D2942;
+    --cor-fundo: #041322;
+    --cor-superficie: #062545;
 
     /* Cores de destaque */
     --cor-primaria: #0c5091;
@@ -362,10 +362,21 @@ section p {
 }
 
 
+#contato {
+    background-color: var(--cor-superficie);
+    width: 100%;
+    height: auto;
+    margin: auto;
+    padding: 30px;
+    margin-bottom: 2em;
+}
+
 
 /* RODAPÉ DA PÁGINA */
 footer {
     background-color: var(--cor-superficie);
+    text-align: center;
+    padding: 20px;
     width: min(1120px, 100%);
     height: auto;
 }
