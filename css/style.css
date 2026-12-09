@@ -127,7 +127,7 @@ svg {
     --cor-superficie: #0D2942;
 
     /* Cores de destaque */
-    --cor-primaria: #126E9B;
+    --cor-primaria: #0c5091;
     --cor-destaque: #36B8E8;
 
     /* Textos */
@@ -237,7 +237,7 @@ section p {
     transform: translateX(-50%);
     width: 4px;
     height: 100%;
-    background-color: var(--cor-superficie);
+    background-color: var(--cor-primaria);
 }
 
 /* Lista */
@@ -249,7 +249,7 @@ section p {
 .timeline ul li {
     width: 50%;
     padding: 20px;
-    background-color: var(--cor-superficie);
+    background-color: var(--cor-primaria);
     border-radius: 10px;
     margin-bottom: 30px;
     position: relative;
@@ -306,7 +306,7 @@ section p {
     top: 0px;
     width: 16px;
     height: 16px;
-    background-color: var(--cor-superficie);
+    background-color: var(--cor-primaria);
     border: 2px solid var(--cor-fundo);
     border-radius: 50%;
     z-index: 2;
