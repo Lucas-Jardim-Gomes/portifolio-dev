@@ -34,10 +34,9 @@ body {
     max-width: 1120px;
     width: 100%;
     margin: 0 auto;
-
     font-family: var(--fonte-textos);
     color: var(--cor-texto);
-    background-color: var(--cor-fundo);
+
 
     
 }
@@ -62,7 +61,7 @@ body {
     inset: 0;
     background-image: url('/img/fundo-do-mar.png');
     background-repeat: no-repeat;
-    background-position: center 150%;
+    background-position: center 62%;
     background-size: 100% auto;
     z-index: -2;
 }
@@ -92,7 +91,7 @@ body {
 
 /* Garante que o vídeo de fundo fique atrás da imagem de fundo */
 .video-background {
-    z-index: -2;
+    z-index: -3;
 }
 
 
@@ -141,7 +140,7 @@ svg {
 
 header {
     position: relative;
-    top: -40px;
+    top: -170px;
     width: 100%;
     height: auto;
 }
@@ -150,13 +149,13 @@ h1 {
     font-size: 8em;
     color: var(--cor-fundo);
     text-align: center;
-    padding: 30px;
+    padding: 10px;
     padding-top: 2em;
 }
 
 #descricao {
     font-size: 2em ;
-    color: var(--cor-texto-secundario);
+    color: var(--cor-fundo);
     text-align: center;
     padding-bottom: 2em;
     margin-top: -1em;
