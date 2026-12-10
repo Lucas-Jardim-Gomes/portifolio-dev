@@ -45,8 +45,7 @@ body {
 
 /* imagem de fundo */
 .imagem-fundo {
-    background-color:var(--cor-fundo);
-    background-image: none;
+    background-color:var(--cor-superficie);
     background-size: 100% auto;
     width: 100%;
     position: relative;
@@ -59,11 +58,12 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('/img/fundo-do-mar.png');
+    background-image: url('/img/rochasdomar.png');
     background-repeat: no-repeat;
-    background-position: center 62%;
+    background-position: center 100%;
     background-size: 100% auto;
     z-index: -2;
+
 }
 
 
@@ -73,8 +73,7 @@ body {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: rgba(10, 63, 119, 0.411);
-    z-index: -1;
+    
 }
 
 /* Vídeo de fundo */
@@ -87,6 +86,7 @@ body {
     z-index: -3;
     aria-hidden: true; /* Evita que o vídeo seja lido por leitores de tela */
     playsinline: true; /* Permite que o vídeo seja reproduzido em dispositivos móveis */
+
 }
 
 /* Garante que o vídeo de fundo fique atrás da imagem de fundo */
@@ -100,6 +100,7 @@ body {
 .imagem-fundo main {
     position: relative;
     z-index: 1;
+
 }
 
 
@@ -124,7 +125,7 @@ svg {
 :root {
     /* Fundos */
     --cor-fundo: #041322;
-    --cor-superficie: #062545;
+    --cor-superficie: #042750;
 
     /* Cores de destaque */
     --cor-primaria: #0c5091;
@@ -363,7 +364,6 @@ section p {
 
 
 #contato {
-    background-color: var(--cor-superficie);
     width: 100%;
     height: auto;
     margin: auto;
@@ -374,7 +374,6 @@ section p {
 
 /* RODAPÉ DA PÁGINA */
 footer {
-    background-color: var(--cor-superficie);
     text-align: center;
     padding: 20px;
     width: min(1120px, 100%);
