@@ -23,10 +23,52 @@ h1, h2, h3, h4 {
     box-sizing: border-box;
 }
 
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    gap: 16px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    text-align: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#preloader.preloader-hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.preloader-spinner {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    border: 4px solid rgba(241, 245, 249, 0.25);
+    border-top-color: var(--cor-destaque);
+    border-radius: 50%;
+    animation: preloader-spin 0.8s linear infinite;
+}
+
+@keyframes preloader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-spinner {
+        animation: none;
+    }
+}
+
 /* CONFIGURAÇÕES GLOBAIS */
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* Mantém os alvos de navegação abaixo da barra fixa. */
 }
 
 body {
@@ -101,6 +143,10 @@ body {
 
 }
 
+.imagem-fundo header {
+    z-index: 2; /* Mantém a navegação acima do conteúdo durante a rolagem. */
+}
+
 
 
 /* ELEMENTOS GLOBAIS */
@@ -127,6 +173,7 @@ svg {
 
     /* Cores de destaque */
     --cor-primaria: #0c5091;
+    --cor-secundaria: #06203f;
     --cor-destaque: #36B8E8;
 
     /* Textos */
@@ -139,14 +186,69 @@ svg {
 
 header {
     position: relative;
-    top: -170px;
+    top: 0; /* Mantém o cabeçalho abaixo da navegação sem cortar o título. */
     width: 100%;
     height: auto;
+    padding-top: 56px; /* Reserva a altura da navegação fixa no fluxo do cabeçalho. */
+}
+
+header nav {
+    position: fixed; /* Mantém somente a barra visível durante a rolagem. */
+    top: 0; /* Alinha a barra ao topo da janela. */
+    left: 50%; /* Centraliza a barra em relação à viewport. */
+    z-index: 10; /* Exibe a barra sobre o conteúdo da página. */
+    width: min(1120px, 100%); /* Alinha a barra à largura máxima do conteúdo. */
+    transform: translateX(-50%); /* Compensa a centralização pelo ponto médio. */
+    border-bottom: 1px solid rgba(54, 184, 232, 0.3); /* Delimita o vidro com o ciano da identidade visual. */
+    background: rgba(4, 19, 34, 0.78); /* Aplica transparência azul-escura à barra. */
+    -webkit-backdrop-filter: blur(14px); /* Desfoca o fundo em navegadores WebKit. */
+    backdrop-filter: blur(14px); /* Desfoca o conteúdo atrás da barra. */
+}
+
+header nav ul {
+    display: flex; /* Organiza os links em uma única faixa horizontal. */
+    align-items: center; /* Centraliza os links no eixo vertical. */
+    justify-content: center; /* Distribui a navegação no centro em telas largas. */
+    gap: clamp(0.75rem, 2.5vw, 1.75rem); /* Ajusta o espaço entre links conforme a tela. */
+    margin: 0; /* Remove a margem padrão da lista. */
+    padding: 0.8rem 1.25rem; /* Define a altura da barra e o respiro lateral. */
+    list-style: none; /* Remove os marcadores da lista. */
+    overflow-x: auto; /* Permite alcançar todos os links em telas estreitas. */
+    scrollbar-width: none; /* Oculta a barra de rolagem no Firefox sem bloquear o gesto. */
+}
+
+header nav li {
+    flex: 0 0 auto; /* Impede que os itens encolham e cortem os rótulos. */
+}
+
+header nav ul::-webkit-scrollbar {
+    display: none; /* Oculta a barra de rolagem no Chrome e Safari. */
+}
+
+header nav a {
+    display: block; /* Amplia a área clicável dos links. */
+    padding: 0.35rem 0; /* Mantém o foco visível sem aumentar a altura excessivamente. */
+    color: var(--cor-texto); /* Garante contraste sobre o fundo translúcido. */
+    font-size: 0.95rem; /* Mantém a navegação compacta e legível. */
+    text-decoration: none; /* Remove o sublinhado padrão dos links. */
+    white-space: nowrap; /* Impede a quebra dos rótulos em telas estreitas. */
+    transition: color 0.2s ease; /* Suaviza a mudança de cor na interação. */
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+    color: var(--cor-destaque); /* Destaca links sob o ponteiro ou foco do teclado. */
+}
+
+header nav a:focus-visible {
+    outline: 2px solid var(--cor-destaque); /* Indica claramente o foco por teclado. */
+    outline-offset: 4px; /* Afasta o contorno do texto para facilitar a leitura. */
 }
 
 h1 {
     font-size: 8em;
-    color: var(--cor-fundo);
+    color: var(--cor-texto); /* Contrasta o título com o vídeo escuro de fundo. */
+    text-shadow: 0 2px 12px rgba(4, 19, 34, 0.75); /* Separa o título de áreas claras do vídeo. */
     text-align: center;
     padding: 10px;
     padding-top: 2em;
@@ -154,7 +256,8 @@ h1 {
 
 #descricao {
     font-size: 2em ;
-    color: var(--cor-fundo);
+    color: var(--cor-texto); /* Mantém a descrição legível sobre o fundo animado. */
+    text-shadow: 0 2px 10px rgba(4, 19, 34, 0.75); /* Reforça a leitura sobre a imagem e o vídeo. */
     text-align: center;
     padding-bottom: 2em;
     margin-top: -1em;
@@ -163,6 +266,16 @@ h1 {
 
 /* RESPONSIVIDADE - CELULAR */
 @media (max-width: 600px) {
+    header nav ul {
+        justify-content: space-between; /* Distribui os links para aproveitar a largura do celular. */
+        gap: 0.5rem; /* Mantém um espaço compacto entre os rótulos. */
+        padding: 0.75rem; /* Reduz as laterais para caberem mais links na barra. */
+    }
+
+    header nav a {
+        font-size: clamp(0.7rem, 3.2vw, 0.875rem); /* Ajusta o texto para telas pequenas sem ocultar links. */
+    }
+
     h1 {
         font-size: 4em;
         padding: 35px 20px 0;
@@ -196,7 +309,7 @@ section {
 
 section p {
   
-    color: var(--cor-texto-secundario);
+    color: var(--cor-texto);
     text-align: justify;
     margin-bottom: 2em;
 }
@@ -322,9 +435,14 @@ section p {
 .timeline ul li:nth-child(even)::after {
     left: -30px;
 }
-
+/* */
 .timeline ul li:hover:after {
-    background-color: var(--cor-destaque);
+    background-color: var(--cor-secundaria);
+    transition: background-color 0.3s ease;
+}
+
+.timeline li:hover{
+    background-color: var(--cor-secundaria);
     transition: background-color 0.3s ease;
 }
 
@@ -371,9 +489,79 @@ section p {
 
 
 /* RODAPÉ DA PÁGINA */
-footer {
+.rodape {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-top: 3em;
+    padding: 48px 30px 24px;
+    background: linear-gradient( var(--cor-secundaria), #030d18);
+    
+}
+
+.conteudo-rodape {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: start;
+    gap: 48px;
+}
+
+.marca-rodape {
+    display: inline-block;
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulos);
+    font-size: 1.25em;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.conteudo-rodape p {
+    margin-top: 6px;
+    color: var(--cor-texto-secundario);
+}
+
+.navegacao-rodape,
+.links-sociais {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navegacao-rodape a,
+.links-sociais a {
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navegacao-rodape a:hover,
+.links-sociais a:hover {
+    color: var(--cor-destaque);
+}
+
+.copyright {
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    color: var(--cor-texto-secundario);
+    font-size: 0.9em;
     text-align: center;
-    padding: 20px;
-    width: min(1120px, 100%);
-    height: auto;
+}
+
+@media (max-width: 600px) {
+    .rodape {
+        padding: 36px 20px 20px;
+    }
+
+    .conteudo-rodape {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 20px;
+    }
+
+    .conteudo-rodape > div:first-child {
+        grid-column: 1 / -1;
+    }
 }
