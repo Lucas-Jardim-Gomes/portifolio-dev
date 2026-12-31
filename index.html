@@ -15,8 +15,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <noscript>
+        <style>#preloader { display: none; }</style>
+    </noscript>
 </head>
-<body >
+<body>
+    <div id="preloader" role="status" aria-live="polite">
+        <span class="preloader-spinner" aria-hidden="true"></span>
+        <p>Carregando...</p>
+    </div>
     <div class="imagem-fundo">
             <video autoplay muted loop id="video-background" aria-hidden="true" playsinline>
                 <source src="video/ondasmar.mp4" type="video/mp4">
@@ -38,7 +45,7 @@
         </header>
 
         <main >
-            <section>
+            <section id="sobre">
                 <h2>Sobre</h2>
                     <p>
                     Olá, sou Lucas Gomes, estudante de Desenvolvimento de Sistemas e estou em busca da minha primeira oportunidade na área de tecnologia. Tenho desenvolvido projetos práticos com HTML, CSS e JavaScript, como o TempoAgora, uma aplicação de clima que consome uma API REST, e o RotaSegura, um sistema de transporte em desenvolvimento. Também criei uma calculadora e um jogo web para praticar lógica e interação com usuários. Conheça os projetos listados abaixo ou
@@ -47,7 +54,7 @@
                     
             </section>
 
-            <section class="formacao">
+            <section class="formacao" id="formacao">
                 <h2>Formação e Certificações</h2>
                     <div class="timeline">
                             <ul>
@@ -124,7 +131,7 @@
                     </ul>
             </section>
 
-            <section>
+            <section id="tecnologias">
                 <h2>Tecnologias</h2>
                 <ul>
                     <li>HTML</li>
@@ -134,7 +141,7 @@
                 </ul>
             </section>
 
-            <section class="projetos">
+            <section class="projetos" id="projetos">
                 <h2>Projetos</h2>
 
                 <div class="lista-projetos">
@@ -205,32 +212,29 @@
                             
             </section>
 
-                
-
-            <section aria-label="Seção de Contato" id="contato">
-                <h2>Contato</h2>
-                    <ul>
-                        <p>Entre em contato comigo através do: <li> <a href="mailto:lukagomz@gmail.com">lukagomz@gmail.com</a> 
-                            </li>
-                        
-                        <li><a href="https://www.linkedin.com/in/lucas-gomes-a9267a297" rel="noopener noreferrer" target="_blank">LinkedIn</a> </li>
-                        <li><a href="https://wa.me/5577998501155" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-
-
-                        <li><a href="https://github.com/Lucas-Jardim-Gomes" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-
-                    </ul>
-                
-            </section>
         </main>
 
-    </div>
-    </body>
-</div>
-    </html>
+        <footer class="rodape">
+            <div class="conteudo-rodape">
+                <div>
+                    <a class="marca-rodape" href="#" aria-label="Voltar ao início">Lucas Gomes</a>
+                    <p>Desenvolvedor de Sistemas</p>
+                </div>
 
-    <footer>
-        <p>&copy; 2026 Lucas Gomes. Todos os direitos reservados.</p>
-    </footer>
+                <nav class="navegacao-rodape" aria-label="Links rápidos">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#projetos">Projetos</a>
+                </nav>
+
+                <div class="links-sociais" id="contato"> <!-- Destino do link Contato da navegação. -->
+                    <a href="https://github.com/Lucas-Jardim-Gomes" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/lucas-gomes-a9267a297" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://wa.me/5577998501155" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
+            </div>
+
+            <p class="copyright">&copy; 2026 Lucas Gomes. Todos os direitos reservados.</p>
+        </footer>
+    </div>
 </body>
 </html>
